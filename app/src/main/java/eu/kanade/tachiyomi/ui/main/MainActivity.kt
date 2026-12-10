@@ -240,7 +240,7 @@ open class MainActivity : BaseActivity<MainActivityBinding>(), YokaiControllerHo
         reEnableBackPressedCallBack()
     }
 
-    override fun setLibraryCategoriesExpanded(expanded: Boolean) {
+    override fun setLibraryCategoriesExpanded(expanded: Boolean, mainRecycler: View) {
         if (expanded && !binding.appBar.compactSearchMode && binding.appBar.useLargeToolbar) {
             binding.appBar.compactSearchMode = binding.appBar.useLargeToolbar && expanded
             if (binding.appBar.compactSearchMode) {

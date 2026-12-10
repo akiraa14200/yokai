@@ -1313,7 +1313,7 @@ open class LibraryController(
         binding.recyclerCover.isFocusable = show
         (activity as? YokaiControllerHost)?.apply {
             reEnableYokaiBackNavigation()
-            setLibraryCategoriesExpanded(show)
+            setLibraryCategoriesExpanded(show, mainRecycler)
         }
         if (closeSearch) {
             activityBinding?.searchToolbar?.searchItem?.collapseActionView()

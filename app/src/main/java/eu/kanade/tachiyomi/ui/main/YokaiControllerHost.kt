@@ -23,7 +23,7 @@ interface YokaiControllerHost {
 
     fun reEnableYokaiBackNavigation() {}
 
-    fun setLibraryCategoriesExpanded(expanded: Boolean) {}
+    fun setLibraryCategoriesExpanded(expanded: Boolean, mainRecycler: View) {}
 
     fun setBrowseExtensionsExpanded(expanded: Boolean) {}
 }
