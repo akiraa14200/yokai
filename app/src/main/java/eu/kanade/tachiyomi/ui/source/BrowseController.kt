@@ -145,7 +145,7 @@ class BrowseController :
 
         binding.sourceRecycler.adapter = adapter
         binding.sourceRecycler.onAnimationsFinished {
-            (activity as? MainActivity)?.splashState?.ready = true
+            (activity as? YokaiControllerHost)?.onYokaiContentReady()
         }
         adapter?.isSwipeEnabled = true
         adapter?.stateRestorationPolicy = RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
@@ -202,7 +202,7 @@ class BrowseController :
                     showingExtensions = progress > 0.92f
                     if (oldShow != showingExtensions) {
                         updateTitleAndMenu()
-                        (activity as? MainActivity)?.reEnableBackPressedCallBack()
+                        (activity as? YokaiControllerHost)?.reEnableYokaiBackNavigation()
                     }
                     binding.bottomSheet.root.apply {
                         if (lastScale != 1f && scaleY != 1f) {
@@ -384,9 +384,7 @@ class BrowseController :
 
     fun updateTitleAndMenu() {
         if (isControllerVisible) {
-            val activity = (activity as? MainActivity) ?: return
-            activityBinding?.appBar?.isInvisible = showingExtensions
-            (activity as? MainActivity)?.setStatusBarColorTransparent(showingExtensions)
+            (activity as? YokaiControllerHost)?.setBrowseExtensionsExpanded(showingExtensions)
             updateSheetMenu()
         }
     }

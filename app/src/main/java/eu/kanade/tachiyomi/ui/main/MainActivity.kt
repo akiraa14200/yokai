@@ -224,7 +224,43 @@ open class MainActivity : BaseActivity<MainActivityBinding>(), YokaiControllerHo
             }
         }
 
-    override fun setLegacyAppBarVisible(visible: Boolean) {\n        binding.appBar.isVisible = visible\n    }\n\n    override fun setUndoSnackBar(snackBar: Snackbar?, extraViewToCheck: View?) {
+    override fun setLegacyAppBarVisible(visible: Boolean) {
+        binding.appBar.isVisible = visible
+    }
+
+    override fun onYokaiContentReady() {
+        splashState.ready = true
+    }
+
+    override fun requestYokaiNotificationPermission() {
+        showNotificationPermissionPrompt()
+    }
+
+    override fun reEnableYokaiBackNavigation() {
+        reEnableBackPressedCallBack()
+    }
+
+    override fun setLibraryCategoriesExpanded(expanded: Boolean) {
+        if (expanded && !binding.appBar.compactSearchMode && binding.appBar.useLargeToolbar) {
+            binding.appBar.compactSearchMode = binding.appBar.useLargeToolbar && expanded
+            if (binding.appBar.compactSearchMode) {
+                setFloatingToolbar(true)
+                mainRecycler.requestApplyInsets()
+                binding.appBar.y = 0f
+                binding.appBar.updateAppBarAfterY(mainRecycler)
+            }
+        } else if (!expanded && binding.appBar.compactSearchMode && binding.appBar.useLargeToolbar &&
+            resources.configuration.screenHeightDp >= 600
+        ) {
+            binding.appBar.compactSearchMode = false
+            mainRecycler.requestApplyInsets()
+        }
+    }
+
+    override fun setBrowseExtensionsExpanded(expanded: Boolean) {
+        binding.appBar.isInvisible = expanded
+        setStatusBarColorTransparent(expanded)
+    }\n\n    override fun setUndoSnackBar(snackBar: Snackbar?, extraViewToCheck: View?) {
         this.snackBar = snackBar
         canDismissSnackBar = false
         launchUI {

@@ -16,4 +16,14 @@ interface YokaiControllerHost {
     fun setUndoSnackBar(snackBar: Snackbar?, extraViewToCheck: View? = null)
 
     fun setLegacyAppBarVisible(visible: Boolean)
+
+    fun onYokaiContentReady() {}
+
+    fun requestYokaiNotificationPermission() {}
+
+    fun reEnableYokaiBackNavigation() {}
+
+    fun setLibraryCategoriesExpanded(expanded: Boolean) {}
+
+    fun setBrowseExtensionsExpanded(expanded: Boolean) {}
 }

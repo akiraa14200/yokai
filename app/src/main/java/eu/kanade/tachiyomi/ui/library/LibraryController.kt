@@ -1132,7 +1132,7 @@ open class LibraryController(
         destroyActionModeIfNeeded()
         if (mangaMap.isNotEmpty()) {
             if (!binding.progress.isVisible) {
-                (activity as? MainActivity)?.showNotificationPermissionPrompt()
+                (activity as? YokaiControllerHost)?.requestYokaiNotificationPermission()
             }
             binding.emptyView.hide()
         } else {
@@ -1167,7 +1167,7 @@ open class LibraryController(
         singleCategory = presenter.categories.size <= 1
 
         binding.progress.isVisible = false
-        (activity as? MainActivity)?.splashState?.ready = true
+        (activity as? YokaiControllerHost)?.onYokaiContentReady()
 
         if (!freshStart) {
             justStarted = false
@@ -1311,22 +1311,9 @@ open class LibraryController(
     open fun showCategories(show: Boolean, closeSearch: Boolean = false, category: Int = -1) {
         binding.recyclerCover.isClickable = show
         binding.recyclerCover.isFocusable = show
-        (activity as? MainActivity)?.apply {
-            reEnableBackPressedCallBack()
-            if (show && !binding.appBar.compactSearchMode && binding.appBar.useLargeToolbar) {
-                binding.appBar.compactSearchMode = binding.appBar.useLargeToolbar && show
-                if (binding.appBar.compactSearchMode) {
-                    setFloatingToolbar(true)
-                    mainRecycler.requestApplyInsets()
-                    binding.appBar.y = 0f
-                    binding.appBar.updateAppBarAfterY(mainRecycler)
-                }
-            } else if (!show && binding.appBar.compactSearchMode && binding.appBar.useLargeToolbar &&
-                resources.configuration.screenHeightDp >= 600
-            ) {
-                binding.appBar.compactSearchMode = false
-                mainRecycler.requestApplyInsets()
-            }
+        (activity as? YokaiControllerHost)?.apply {
+            reEnableYokaiBackNavigation()
+            setLibraryCategoriesExpanded(show)
         }
         if (closeSearch) {
             activityBinding?.searchToolbar?.searchItem?.collapseActionView()
