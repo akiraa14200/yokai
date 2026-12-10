@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding
 import com.bluelinelabs.conductor.ControllerChangeHandler
 import com.bluelinelabs.conductor.ControllerChangeType
 import eu.kanade.tachiyomi.R
-import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.util.system.getResourceColor
 import eu.kanade.tachiyomi.util.view.activityBinding
 import eu.kanade.tachiyomi.util.view.backgroundColor
@@ -64,7 +63,7 @@ abstract class BaseLegacyController<VB : ViewBinding>(bundle: Bundle? = null) :
 
         if (isControllerVisible) {
             (activity as? AppCompatActivity)?.title = getTitle()
-            (activity as? MainActivity)?.searchTitle = getSearchTitle()
+            (activity as? eu.kanade.tachiyomi.ui.main.YokaiControllerHost)?.searchTitle = getSearchTitle()
             val icon = getBigIcon()
             activityBinding?.bigIconLayout?.isVisible = icon != null
             if (icon != null) {

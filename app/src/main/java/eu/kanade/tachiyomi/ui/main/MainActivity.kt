@@ -154,7 +154,7 @@ import yokai.util.lang.getString
 import android.R as AR
 
 @SuppressLint("ResourceType")
-open class MainActivity : BaseActivity<MainActivityBinding>() {
+open class MainActivity : BaseActivity<MainActivityBinding>(), YokaiControllerHost {
 
     protected lateinit var router: Router
 
