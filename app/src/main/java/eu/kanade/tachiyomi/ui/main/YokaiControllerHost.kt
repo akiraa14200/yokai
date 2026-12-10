@@ -1,10 +1,17 @@
 package eu.kanade.tachiyomi.ui.main
 
+import android.view.View
+import com.google.android.material.snackbar.Snackbar
+
 /**
  * Host contract used by Yōkai controllers when they need to update shared
- * navigation chrome. Embedding hosts can implement this without inheriting
- * from Yōkai's concrete MainActivity.
+ * navigation chrome or display host-owned transient UI.
+ *
+ * Embedding hosts can implement this without inheriting from Yōkai's
+ * concrete MainActivity.
  */
 interface YokaiControllerHost {
     var searchTitle: String?
+
+    fun setUndoSnackBar(snackBar: Snackbar?, extraViewToCheck: View? = null)
 }
