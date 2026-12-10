@@ -159,6 +159,7 @@ import android.R as AR
 open class MainActivity : BaseActivity<MainActivityBinding>(), YokaiControllerHost {
 
     protected lateinit var router: Router
+    private lateinit var navigationHost: YokaiNavigationHost
 
     protected val searchDrawable by lazy { contextCompatDrawable(R.drawable.ic_search_24dp) }
     protected val backDrawable by lazy { contextCompatDrawable(R.drawable.ic_arrow_back_24dp) }
@@ -566,7 +567,8 @@ open class MainActivity : BaseActivity<MainActivityBinding>(), YokaiControllerHo
         // Set this as nav view will try to set its own insets and they're hilariously bad
         ViewCompat.setOnApplyWindowInsetsListener(nav) { _, insets -> insets }
 
-        router = Conductor.attachRouter(this, container, savedInstanceState)
+        navigationHost = YokaiNavigationHost(this, container, savedInstanceState)
+        router = navigationHost.router
 
         arrayOf(binding.toolbar, binding.searchToolbar).forEach { toolbar ->
             toolbar.setNavigationIconTint(getResourceColor(R.attr.actionBarTintColor))
@@ -1293,7 +1295,7 @@ open class MainActivity : BaseActivity<MainActivityBinding>(), YokaiControllerHo
     }
 
     private fun setRoot(controller: Controller, id: Int) {
-        router.setRoot(controller.withFadeInTransaction().tag(id.toString()))
+        navigationHost.setRoot(controller, id)
     }
 
     override fun onPreparePanel(featureId: Int, view: View?, menu: Menu): Boolean {
