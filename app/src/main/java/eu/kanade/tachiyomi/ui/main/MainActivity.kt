@@ -272,6 +272,15 @@ open class MainActivity : BaseActivity<MainActivityBinding>(), YokaiControllerHo
         binding.searchToolbar.menu.findItem(R.id.action_search)?.expandActionView()
     }
 
+    override fun setRecentsDownloadsExpanded(expanded: Boolean) {
+        binding.appBar.isInvisible = expanded
+        setStatusBarColorTransparent(expanded)
+    }
+
+    override fun showYokaiTabBar(show: Boolean, animate: Boolean) {
+        showTabBar(show, animate)
+    }
+
     override fun setUndoSnackBar(snackBar: Snackbar?, extraViewToCheck: View?) {
         this.snackBar = snackBar
         canDismissSnackBar = false

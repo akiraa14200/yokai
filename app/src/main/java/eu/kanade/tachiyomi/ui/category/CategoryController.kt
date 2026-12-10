@@ -12,7 +12,7 @@ import eu.kanade.tachiyomi.databinding.CategoriesControllerBinding
 import eu.kanade.tachiyomi.ui.base.SmallToolbarInterface
 import eu.kanade.tachiyomi.ui.base.controller.BaseLegacyController
 import eu.kanade.tachiyomi.ui.category.CategoryPresenter.Companion.CREATE_CATEGORY_ORDER
-import eu.kanade.tachiyomi.ui.main.MainActivity
+import eu.kanade.tachiyomi.ui.main.YokaiControllerHost
 import eu.kanade.tachiyomi.util.system.materialAlertDialog
 import eu.kanade.tachiyomi.util.system.toast
 import eu.kanade.tachiyomi.util.view.liftAppbarWith
@@ -161,7 +161,7 @@ class CategoryController(bundle: Bundle? = null) :
                     },
                 )
             }
-        (activity as? MainActivity)?.setUndoSnackBar(snack)
+        (activity as? YokaiControllerHost)?.setUndoSnackBar(snack)
     }
 
     /**

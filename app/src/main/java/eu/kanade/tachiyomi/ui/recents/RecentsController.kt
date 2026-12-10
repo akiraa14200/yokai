@@ -50,7 +50,7 @@ import eu.kanade.tachiyomi.ui.base.controller.BaseCoroutineController
 import eu.kanade.tachiyomi.ui.base.controller.DialogController
 import eu.kanade.tachiyomi.ui.main.BottomSheetController
 import eu.kanade.tachiyomi.ui.main.FloatingSearchInterface
-import eu.kanade.tachiyomi.ui.main.MainActivity
+import eu.kanade.tachiyomi.ui.main.YokaiControllerHost
 import eu.kanade.tachiyomi.ui.main.RootSearchInterface
 import eu.kanade.tachiyomi.ui.main.TabbedInterface
 import eu.kanade.tachiyomi.ui.manga.MangaDetailsController
@@ -181,7 +181,7 @@ class RecentsController(bundle: Bundle? = null) :
         binding.recycler.recycledViewPool.setMaxRecycledViews(0, 0)
         binding.recycler.addItemDecoration(RecentMangaDivider(view.context))
         binding.recycler.onAnimationsFinished {
-            (activity as? MainActivity)?.splashState?.ready = true
+            (activity as? YokaiControllerHost)?.onYokaiContentReady()
         }
         adapter.isSwipeEnabled = true
         adapter.itemTouchHelperCallback.setSwipeFlags(
@@ -318,7 +318,7 @@ class RecentsController(bundle: Bundle? = null) :
                     )
                     if (oldShow != showingDownloads) {
                         updateTitleAndMenu()
-                        (activity as? MainActivity)?.reEnableBackPressedCallBack()
+                        (activity as? YokaiControllerHost)?.reEnableYokaiBackNavigation()
                     }
                 }
 
@@ -447,9 +447,8 @@ class RecentsController(bundle: Bundle? = null) :
 
     fun updateTitleAndMenu() {
         if (isControllerVisible) {
-            val activity = (activity as? MainActivity) ?: return
-            activityBinding?.appBar?.isInvisible = showingDownloads
-            (activity as? MainActivity)?.setStatusBarColorTransparent(showingDownloads)
+            val host = activity as? YokaiControllerHost ?: return
+            host.setRecentsDownloadsExpanded(showingDownloads)
             setTitle()
         }
     }
@@ -579,7 +578,7 @@ class RecentsController(bundle: Bundle? = null) :
     ) {
         if (view == null) return
         if (!binding.progress.isVisible && recents.isNotEmpty()) {
-            (activity as? MainActivity)?.showNotificationPermissionPrompt()
+            (activity as? YokaiControllerHost)?.requestYokaiNotificationPermission()
         }
         binding.progress.isVisible = false
         binding.recentsFrameLayout.alpha = 1f
@@ -736,7 +735,7 @@ class RecentsController(bundle: Bundle? = null) :
     fun tempJumpTo(viewType: RecentsViewType) {
         presenter.toggleGroupRecents(viewType, false)
         activityBinding?.mainTabs?.run { selectTab(getTabAt(viewType.mainValue)) }
-        (activity as? MainActivity)?.reEnableBackPressedCallBack()
+        (activity as? YokaiControllerHost)?.reEnableYokaiBackNavigation()
         updateTitleAndMenu()
     }
 
@@ -884,7 +883,7 @@ class RecentsController(bundle: Bundle? = null) :
                 },
             )
         }
-        (activity as? MainActivity)?.setUndoSnackBar(snack)
+        (activity as? YokaiControllerHost)?.setUndoSnackBar(snack)
     }
 
     private fun isSearching() = query.isNotEmpty()
@@ -942,13 +941,13 @@ class RecentsController(bundle: Bundle? = null) :
                             }
                         },
                     )
-                    (activity as? MainActivity)?.showTabBar(true)
+                    (activity as? YokaiControllerHost)?.showYokaiTabBar(true)
                 }
             }
         } else {
             val lastController = router.backstack.lastOrNull()?.controller
             if (lastController !is DialogController) {
-                (activity as? MainActivity)?.showTabBar(show = false, animate = lastController !is SmallToolbarInterface)
+                (activity as? YokaiControllerHost)?.showYokaiTabBar(show = false, animate = lastController !is SmallToolbarInterface)
             }
             snack?.dismiss()
         }

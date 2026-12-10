@@ -34,4 +34,8 @@ interface YokaiControllerHost {
     fun setBrowseExtensionsExpanded(expanded: Boolean) {}
 
     fun expandYokaiSearch() {}
+
+    fun setRecentsDownloadsExpanded(expanded: Boolean) {}
+
+    fun showYokaiTabBar(show: Boolean, animate: Boolean = true) {}
 }
