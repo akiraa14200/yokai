@@ -264,7 +264,9 @@ open class MainActivity : BaseActivity<MainActivityBinding>(), YokaiControllerHo
 
     override fun expandYokaiSearch() {
         binding.searchToolbar.menu.findItem(R.id.action_search)?.expandActionView()
-    }\n\n    override fun setUndoSnackBar(snackBar: Snackbar?, extraViewToCheck: View?) {
+    }
+
+    override fun setUndoSnackBar(snackBar: Snackbar?, extraViewToCheck: View?) {
         this.snackBar = snackBar
         canDismissSnackBar = false
         launchUI {
