@@ -260,6 +260,10 @@ open class MainActivity : BaseActivity<MainActivityBinding>(), YokaiControllerHo
     override fun setBrowseExtensionsExpanded(expanded: Boolean) {
         binding.appBar.isInvisible = expanded
         setStatusBarColorTransparent(expanded)
+    }
+
+    override fun expandYokaiSearch() {
+        binding.searchToolbar.menu.findItem(R.id.action_search)?.expandActionView()
     }\n\n    override fun setUndoSnackBar(snackBar: Snackbar?, extraViewToCheck: View?) {
         this.snackBar = snackBar
         canDismissSnackBar = false
@@ -1677,8 +1681,7 @@ interface BottomNavBarInterface {
 interface RootSearchInterface {
     fun expandSearch() {
         if (this is Controller) {
-            val mainActivity = activity as? MainActivity ?: return
-            mainActivity.binding.searchToolbar.menu.findItem(R.id.action_search)?.expandActionView()
+            (activity as? YokaiControllerHost)?.expandYokaiSearch()
         }
     }
 }

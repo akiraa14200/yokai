@@ -26,4 +26,6 @@ interface YokaiControllerHost {
     fun setLibraryCategoriesExpanded(expanded: Boolean, mainRecycler: View) {}
 
     fun setBrowseExtensionsExpanded(expanded: Boolean) {}
+
+    fun expandYokaiSearch() {}
 }
