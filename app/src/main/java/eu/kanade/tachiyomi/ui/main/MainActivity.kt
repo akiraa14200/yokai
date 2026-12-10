@@ -46,6 +46,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.children
 import androidx.core.view.forEach
+import androidx.core.view.ScrollingView
+import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
@@ -253,7 +255,7 @@ open class MainActivity : BaseActivity<MainActivityBinding>(), YokaiControllerHo
                 setFloatingToolbar(true)
                 mainRecycler.requestApplyInsets()
                 binding.appBar.y = 0f
-                binding.appBar.updateAppBarAfterY(mainRecycler)
+                binding.appBar.updateAppBarAfterY(mainRecycler as? ScrollingView)
             }
         } else if (!expanded && binding.appBar.compactSearchMode && binding.appBar.useLargeToolbar &&
             resources.configuration.screenHeightDp >= 600
