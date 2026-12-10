@@ -770,7 +770,7 @@ open class MainActivity : BaseActivity<MainActivityBinding>(), YokaiControllerHo
         binding.appBar.setTitle(title, onExpandedController)
     }
 
-    var searchTitle: String?
+    override var searchTitle: String?
         get() {
             return try {
                 (router.backstack.lastOrNull()?.controller as? BaseLegacyController<*>)?.getSearchTitle()
