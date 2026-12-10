@@ -85,6 +85,7 @@ import eu.kanade.tachiyomi.ui.library.LibraryController
 import eu.kanade.tachiyomi.ui.main.FloatingSearchInterface
 import eu.kanade.tachiyomi.ui.main.HingeSupportedController
 import eu.kanade.tachiyomi.ui.main.MainActivity
+import eu.kanade.tachiyomi.ui.main.YokaiControllerHost
 import eu.kanade.tachiyomi.ui.main.SearchActivity
 import eu.kanade.tachiyomi.ui.manga.chapter.ChapterHolder
 import eu.kanade.tachiyomi.ui.manga.chapter.ChapterItem
@@ -1088,7 +1089,7 @@ class MangaDetailsController :
                 bookmarkChapters(listOf(item), bookmarked)
             }
         }
-        (activity as? MainActivity)?.setUndoSnackBar(snack)
+        (activity as? YokaiControllerHost)?.setUndoSnackBar(snack)
     }
 
     fun toggleReadChapter(position: Int) {
@@ -1129,7 +1130,7 @@ class MangaDetailsController :
                 },
             )
         }
-        (activity as? MainActivity)?.setUndoSnackBar(snack)
+        (activity as? YokaiControllerHost)?.setUndoSnackBar(snack)
     }
 
     private fun bookmarkChapters(chapters: List<ChapterItem>, bookmarked: Boolean) {
@@ -1533,7 +1534,7 @@ class MangaDetailsController :
                     },
                 )
             }
-            (activity as? MainActivity)?.setUndoSnackBar(snack)
+            (activity as? YokaiControllerHost)?.setUndoSnackBar(snack)
         }
     }
 
@@ -1765,7 +1766,7 @@ class MangaDetailsController :
             if (snack?.duration == Snackbar.LENGTH_INDEFINITE) {
                 withUIContext {
                     val favButton = getHeader()?.binding?.favoriteButton
-                    (activity as? MainActivity)?.setUndoSnackBar(snack, favButton)
+                    (activity as? YokaiControllerHost)?.setUndoSnackBar(snack, favButton)
                 }
             }
         }

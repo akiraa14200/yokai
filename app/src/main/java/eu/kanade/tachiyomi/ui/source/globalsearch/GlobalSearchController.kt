@@ -18,7 +18,7 @@ import eu.kanade.tachiyomi.databinding.SourceGlobalSearchControllerBinding
 import eu.kanade.tachiyomi.domain.manga.models.Manga
 import eu.kanade.tachiyomi.source.CatalogueSource
 import eu.kanade.tachiyomi.ui.base.controller.BaseCoroutineController
-import eu.kanade.tachiyomi.ui.main.MainActivity
+import eu.kanade.tachiyomi.ui.main.YokaiControllerHost
 import eu.kanade.tachiyomi.ui.main.SearchActivity
 import eu.kanade.tachiyomi.ui.main.SearchControllerInterface
 import eu.kanade.tachiyomi.ui.manga.MangaDetailsController
@@ -163,7 +163,7 @@ open class GlobalSearchController(
             )
             if (snack?.duration == Snackbar.LENGTH_INDEFINITE) {
                 withUIContext {
-                    (activity as? MainActivity)?.setUndoSnackBar(snack)
+                    (activity as? YokaiControllerHost)?.setUndoSnackBar(snack)
                 }
             }
         }

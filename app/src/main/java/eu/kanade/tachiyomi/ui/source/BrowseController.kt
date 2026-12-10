@@ -37,6 +37,7 @@ import eu.kanade.tachiyomi.ui.extension.ExtensionFilterController
 import eu.kanade.tachiyomi.ui.main.BottomSheetController
 import eu.kanade.tachiyomi.ui.main.FloatingSearchInterface
 import eu.kanade.tachiyomi.ui.main.MainActivity
+import eu.kanade.tachiyomi.ui.main.YokaiControllerHost
 import eu.kanade.tachiyomi.ui.main.RootSearchInterface
 import eu.kanade.tachiyomi.ui.setting.controllers.SettingsBrowseController
 import eu.kanade.tachiyomi.ui.setting.controllers.SettingsSourcesController
@@ -605,7 +606,7 @@ class BrowseController :
                 presenter.updateSources()
             }
         }
-        (activity as? MainActivity)?.setUndoSnackBar(snackbar)
+        (activity as? YokaiControllerHost)?.setUndoSnackBar(snackbar)
     }
 
     private fun pinCatalogue(source: Source, isPinned: Boolean) {
