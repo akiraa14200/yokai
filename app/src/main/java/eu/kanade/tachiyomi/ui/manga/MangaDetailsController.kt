@@ -84,7 +84,7 @@ import eu.kanade.tachiyomi.ui.library.FilteredLibraryController
 import eu.kanade.tachiyomi.ui.library.LibraryController
 import eu.kanade.tachiyomi.ui.main.FloatingSearchInterface
 import eu.kanade.tachiyomi.ui.main.HingeSupportedController
-import eu.kanade.tachiyomi.ui.main.MainActivity
+import eu.kanade.tachiyomi.ui.main.YokaiControllerHost
 import eu.kanade.tachiyomi.ui.main.YokaiControllerHost
 import eu.kanade.tachiyomi.ui.main.SearchActivity
 import eu.kanade.tachiyomi.ui.manga.chapter.ChapterHolder
@@ -468,7 +468,7 @@ class MangaDetailsController :
 
     override fun updateForHinge() {
         if (isTablet) {
-            val hingeGapSize = (activity as? MainActivity)?.hingeGapSize?.takeIf { it > 0 }
+            val hingeGapSize = (activity as? YokaiControllerHost)?.yokaiHingeGapSize?.takeIf { it > 0 }
             if (hingeGapSize != null) {
                 binding.tabletDivider.updateLayoutParams<ViewGroup.LayoutParams> {
                     width = hingeGapSize
@@ -556,7 +556,7 @@ class MangaDetailsController :
         binding.touchView.setOnTouchListener { _, event ->
             if (event.action == MotionEvent.ACTION_DOWN) {
                 finishFloatingActionMode()
-                val hingeGapSize = (activity as? MainActivity)?.hingeGapSize?.takeIf { it > 0 }
+                val hingeGapSize = (activity as? YokaiControllerHost)?.yokaiHingeGapSize?.takeIf { it > 0 }
                 if (hingeGapSize != null) {
                     val swipeCircle = binding.swipeRefresh.findChild<ImageView>()
                     swipeCircle?.translationX = (binding.root.width / 2 + hingeGapSize) / 2 *

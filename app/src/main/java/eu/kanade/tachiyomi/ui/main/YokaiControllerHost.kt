@@ -13,6 +13,12 @@ import com.google.android.material.snackbar.Snackbar
 interface YokaiControllerHost {
     var searchTitle: String?
 
+    /** Width of a folding-device hinge, or zero when no separating hinge is present. */
+    val yokaiHingeGapSize: Int get() = 0
+
+    /** Whether the host currently routes toolbar actions through Yōkai's search toolbar. */
+    val isYokaiSearchToolbarActive: Boolean get() = false
+
     fun setUndoSnackBar(snackBar: Snackbar?, extraViewToCheck: View? = null)
 
     fun setLegacyAppBarVisible(visible: Boolean)

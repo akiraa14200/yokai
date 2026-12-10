@@ -41,7 +41,7 @@ import eu.kanade.tachiyomi.source.pkgName
 import eu.kanade.tachiyomi.ui.base.controller.BaseCoroutineController
 import eu.kanade.tachiyomi.ui.extension.details.ExtensionDetailsController
 import eu.kanade.tachiyomi.ui.main.FloatingSearchInterface
-import eu.kanade.tachiyomi.ui.main.MainActivity
+import eu.kanade.tachiyomi.ui.main.YokaiControllerHost
 import eu.kanade.tachiyomi.ui.main.SearchActivity
 import eu.kanade.tachiyomi.ui.manga.MangaDetailsController
 import eu.kanade.tachiyomi.ui.source.BrowseController
@@ -312,7 +312,7 @@ open class BrowseSourceController(bundle: Bundle) :
 
         if (oldPosition != RecyclerView.NO_POSITION) {
             (recycler.layoutManager as LinearLayoutManager).scrollToPositionWithOffset(oldPosition, oldOffset.roundToInt())
-            if (oldPosition > 0 && (activity as? MainActivity)?.currentToolbar != activityBinding?.searchToolbar) {
+            if (oldPosition > 0 && (activity as? YokaiControllerHost)?.isYokaiSearchToolbarActive != true) {
                 activityBinding?.appBar?.useSearchToolbarForMenu(true)
             }
         }
@@ -906,7 +906,7 @@ open class BrowseSourceController(bundle: Bundle) :
             )
             if (snack?.duration == Snackbar.LENGTH_INDEFINITE) {
                 withUIContext {
-                    (activity as? MainActivity)?.setUndoSnackBar(snack)
+                    (activity as? YokaiControllerHost)?.setUndoSnackBar(snack)
                 }
             }
         }

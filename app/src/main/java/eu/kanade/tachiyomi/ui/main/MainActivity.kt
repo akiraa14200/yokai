@@ -188,6 +188,12 @@ open class MainActivity : BaseActivity<MainActivityBinding>(), YokaiControllerHo
     var hingeGapSize = 0
         private set
 
+    override val yokaiHingeGapSize: Int
+        get() = hingeGapSize
+
+    override val isYokaiSearchToolbarActive: Boolean
+        get() = currentToolbar == binding.searchToolbar
+
     val velocityTracker: VelocityTracker by lazy { VelocityTracker.obtain() }
     private val actionButtonSize: Pair<Int, Int> by lazy {
         val attrs = intArrayOf(AR.attr.minWidth, AR.attr.minHeight)
