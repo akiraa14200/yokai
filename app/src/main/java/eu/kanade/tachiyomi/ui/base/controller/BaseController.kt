@@ -145,11 +145,21 @@ abstract class BaseController(bundle: Bundle? = null) :
     }
 
     fun hideLegacyAppBar() {
-        (activity as? AppCompatActivity)?.findViewById<View>(R.id.app_bar)?.isVisible = false
+        val host = activity as? eu.kanade.tachiyomi.ui.main.YokaiControllerHost
+        if (host != null) {
+            host.setLegacyAppBarVisible(false)
+        } else {
+            (activity as? AppCompatActivity)?.findViewById<View>(R.id.app_bar)?.isVisible = false
+        }
     }
 
     fun showLegacyAppBar() {
-        (activity as? AppCompatActivity)?.findViewById<View>(R.id.app_bar)?.isVisible = true
+        val host = activity as? eu.kanade.tachiyomi.ui.main.YokaiControllerHost
+        if (host != null) {
+            host.setLegacyAppBarVisible(true)
+        } else {
+            (activity as? AppCompatActivity)?.findViewById<View>(R.id.app_bar)?.isVisible = true
+        }
     }
 }
 

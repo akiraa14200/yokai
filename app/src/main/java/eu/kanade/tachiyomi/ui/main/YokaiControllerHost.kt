@@ -14,4 +14,6 @@ interface YokaiControllerHost {
     var searchTitle: String?
 
     fun setUndoSnackBar(snackBar: Snackbar?, extraViewToCheck: View? = null)
+
+    fun setLegacyAppBarVisible(visible: Boolean)
 }

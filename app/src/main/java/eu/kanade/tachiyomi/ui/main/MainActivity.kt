@@ -224,7 +224,7 @@ open class MainActivity : BaseActivity<MainActivityBinding>(), YokaiControllerHo
             }
         }
 
-    override fun setUndoSnackBar(snackBar: Snackbar?, extraViewToCheck: View?) {
+    override fun setLegacyAppBarVisible(visible: Boolean) {\n        binding.appBar.isVisible = visible\n    }\n\n    override fun setUndoSnackBar(snackBar: Snackbar?, extraViewToCheck: View?) {
         this.snackBar = snackBar
         canDismissSnackBar = false
         launchUI {
