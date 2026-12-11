@@ -8,7 +8,6 @@ import app.cash.sqldelight.driver.android.AndroidSqliteDriver
 import co.touchlab.kermit.Logger
 import com.chuckerteam.chucker.api.ChuckerCollector
 import com.chuckerteam.chucker.api.ChuckerInterceptor
-import eu.kanade.tachiyomi.BuildConfig
 import eu.kanade.tachiyomi.core.storage.AndroidStorageFolderProvider
 import eu.kanade.tachiyomi.data.cache.ChapterCache
 import eu.kanade.tachiyomi.data.cache.CoverCache
@@ -38,7 +37,7 @@ import yokai.data.DatabaseHandler
 import yokai.domain.SplashState
 import yokai.domain.storage.StorageManager
 
-fun appModule(app: Application) = module {
+fun appModule(app: Application, isDebug: Boolean) = module {
     single { app }
 
     single<SqlDriver> {
@@ -103,7 +102,7 @@ fun appModule(app: Application) = module {
             app,
             get(),
         ) { builder ->
-            if (BuildConfig.DEBUG) {
+            if (isDebug) {
                 builder.addInterceptor(
                     ChuckerInterceptor.Builder(app)
                         .collector(ChuckerCollector(app))
