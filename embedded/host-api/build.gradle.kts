@@ -1,5 +1,6 @@
 plugins {
     id("yokai.android.library")
+    kotlin("android")
 }
 
 android {
