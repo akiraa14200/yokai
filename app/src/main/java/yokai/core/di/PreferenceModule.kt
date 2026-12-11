@@ -1,7 +1,6 @@
 package yokai.core.di
 
 import android.app.Application
-import eu.kanade.tachiyomi.BuildConfig
 import eu.kanade.tachiyomi.core.preference.AndroidPreferenceStore
 import eu.kanade.tachiyomi.core.preference.PreferenceStore
 import eu.kanade.tachiyomi.core.security.SecurityPreferences
@@ -20,7 +19,7 @@ import yokai.domain.storage.StoragePreferences
 import yokai.domain.ui.UiPreferences
 import yokai.domain.ui.settings.ReaderPreferences
 
-fun preferenceModule(application: Application) = module {
+fun preferenceModule(application: Application, isDevFlavor: Boolean, isDebug: Boolean) = module {
     single<PreferenceStore> { AndroidPreferenceStore(application) }
 
     single { BasePreferences(get()) }
@@ -40,7 +39,7 @@ fun preferenceModule(application: Application) = module {
     single {
         NetworkPreferences(
             get(),
-            BuildConfig.FLAVOR == "dev" || BuildConfig.DEBUG,
+            isDevFlavor || isDebug,
         )
     }
 
