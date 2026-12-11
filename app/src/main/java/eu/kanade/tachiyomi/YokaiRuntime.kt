@@ -18,13 +18,17 @@ object YokaiRuntime {
     private var initialized = false
 
     @Synchronized
-    fun initialize(application: Application) {
+    fun initialize(
+        application: Application,
+        isDebug: Boolean = BuildConfig.DEBUG,
+        isDevFlavor: Boolean = BuildConfig.FLAVOR == "dev",
+    ) {
         if (initialized) return
 
         startKoin {
             modules(
-                preferenceModule(application),
-                appModule(application),
+                preferenceModule(application, isDevFlavor, isDebug),
+                appModule(application, isDebug),
                 domainModule(),
             )
         }
