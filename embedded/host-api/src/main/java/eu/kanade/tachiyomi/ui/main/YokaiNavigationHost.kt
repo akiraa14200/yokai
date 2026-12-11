@@ -6,14 +6,15 @@ import android.view.ViewGroup
 import com.bluelinelabs.conductor.Conductor
 import com.bluelinelabs.conductor.Controller
 import com.bluelinelabs.conductor.Router
-import eu.kanade.tachiyomi.util.view.withFadeInTransaction
-import eu.kanade.tachiyomi.util.view.withFadeTransaction
+import com.bluelinelabs.conductor.RouterTransaction
+import com.bluelinelabs.conductor.changehandler.FadeChangeHandler
 
 /**
  * Owns Yōkai's Conductor router independently of MainActivity.
  *
- * The embedding host supplies its Activity, container and saved state.
- * Yōkai controllers remain the real controllers used by the standalone app.
+ * This host lives in the embeddable host API module so an embedding application
+ * can attach and control the real Yōkai controllers without depending on the
+ * standalone Yōkai application module.
  */
 class YokaiNavigationHost(
     activity: Activity,
@@ -26,11 +27,11 @@ class YokaiNavigationHost(
         get() = router.backstackSize > 1
 
     fun setRoot(controller: Controller, tabId: Int) {
-        router.setRoot(controller.withFadeInTransaction().tag(tabId.toString()))
+        router.setRoot(transaction(controller).tag(tabId.toString()))
     }
 
     fun push(controller: Controller) {
-        router.pushController(controller.withFadeTransaction())
+        router.pushController(transaction(controller))
     }
 
     fun pop(): Boolean = router.popCurrentController()
@@ -38,4 +39,9 @@ class YokaiNavigationHost(
     fun popToRoot(): Boolean = router.popToRoot()
 
     fun handleBack(): Boolean = router.handleBack()
+
+    private fun transaction(controller: Controller): RouterTransaction =
+        RouterTransaction.with(controller)
+            .pushChangeHandler(FadeChangeHandler())
+            .popChangeHandler(FadeChangeHandler())
 }
