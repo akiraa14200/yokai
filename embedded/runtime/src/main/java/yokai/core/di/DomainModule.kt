@@ -57,6 +57,10 @@ import yokai.domain.track.interactor.DeleteTrack
 import yokai.domain.track.interactor.GetTrack
 import yokai.domain.track.interactor.InsertTrack
 
+/**
+ * Repository and use-case bindings shared by the standalone Yōkai app and embedding hosts.
+ * Android application-specific services remain in the app module.
+ */
 fun domainModule() = module {
     factory { TrustExtension(get(), get()) }
 

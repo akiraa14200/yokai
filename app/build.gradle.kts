@@ -147,6 +147,7 @@ android {
 
 dependencies {
     implementation(projects.embedded.hostApi)
+    implementation(projects.embedded.runtime)
     implementation(projects.core.archive)
     implementation(projects.core.main)
     implementation(projects.data)
