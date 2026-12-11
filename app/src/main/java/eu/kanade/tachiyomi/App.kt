@@ -77,6 +77,7 @@ import yokai.core.RollingUniFileLogWriter
 import yokai.core.di.appModule
 import yokai.core.di.domainModule
 import yokai.core.di.preferenceModule
+import yokai.embedded.runtime.YokaiRuntime
 import yokai.core.migration.Migrator
 import yokai.core.migration.migrations.migrations
 import yokai.domain.base.BasePreferences
@@ -108,7 +109,15 @@ open class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.F
             if (packageName != process) WebView.setDataDirectorySuffix(process)
         }
 
-        YokaiRuntime.initialize(this)
+        YokaiRuntime.initialize(
+            definitions = listOf(
+                preferenceModule(this, BuildConfig.FLAVOR == "dev", BuildConfig.DEBUG),
+                appModule(this, BuildConfig.DEBUG),
+                domainModule(),
+            ),
+        ) {
+            initExpensiveComponents(this@App)
+        }
 
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
 
