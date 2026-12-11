@@ -76,6 +76,7 @@ import yokai.core.CrashlyticsLogWriter
 import yokai.core.RollingUniFileLogWriter
 import yokai.core.di.appModule
 import yokai.core.di.domainModule
+import yokai.core.di.initExpensiveComponents
 import yokai.core.di.preferenceModule
 import yokai.embedded.runtime.YokaiRuntime
 import yokai.core.migration.Migrator
